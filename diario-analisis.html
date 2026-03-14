@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diario de Análisis · BTC 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f3; color: #1a1a18; min-height: 100vh; padding: 24px 16px; }
+.container { max-width: 720px; margin: 0 auto; }
+:root {
+  --bg:#ffffff; --bg2:#f1efe8; --bg3:#f8f7f3;
+  --text:#1a1a18; --text2:#5f5e5a; --text3:#888780;
+  --border:rgba(0,0,0,0.12); --border2:rgba(0,0,0,0.22);
+  --red-bg:#fcebeb; --red-txt:#791f1f; --red-brd:#e24b4a;
+  --amber-bg:#faeeda; --amber-txt:#633806; --amber-brd:#ba7517;
+  --green-bg:#eaf3de; --green-txt:#27500a; --green-brd:#3b6d11;
+  --blue-bg:#e6f1fb; --blue-txt:#0c447c; --blue-brd:#185fa5;
+}
+@media(prefers-color-scheme:dark){
+  :root { --bg:#1e1e1c; --bg2:#2a2a27; --bg3:#141412; --text:#e8e6df; --text2:#a09e96; --text3:#6e6c66; --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2); --red-bg:#501313; --red-txt:#f7c1c1; --amber-bg:#412402; --amber-txt:#fac775; --green-bg:#173404; --green-txt:#c0dd97; --blue-bg:#042c53; --blue-txt:#b5d4f4; }
+}
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--text3); text-decoration:none; margin-bottom:20px; }
+.back-link:hover { color:var(--text2); }
+.kicker { font-size:11px; font-weight:600; color:var(--text3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+.page-title { font-size:22px; font-weight:500; color:var(--text); margin-bottom:6px; }
+.page-sub { font-size:13px; color:var(--text2); line-height:1.6; margin-bottom:24px; }
+h2 { font-size:11px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:.08em; padding-bottom:8px; border-bottom:0.5px solid var(--border); margin:0 0 14px; }
+.card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+.tabs { display:flex; border-radius:12px; overflow:hidden; border:0.5px solid var(--border); margin-bottom:20px; }
+.tab { flex:1; padding:10px; border:none; background:var(--bg2); cursor:pointer; font-size:12px; font-weight:500; color:var(--text2); border-right:0.5px solid var(--border); text-align:center; transition:all .15s; }
+.tab:last-child { border-right:none; }
+.tab.act { background:var(--bg); color:var(--text); }
+.panel { display:none; }
+.panel.vis { display:block; }
+.phase-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:16px; }
+.ph-btn { padding:10px 6px; border:1.5px solid var(--border); border-radius:8px; background:var(--bg2); cursor:pointer; font-size:12px; font-weight:500; color:var(--text2); text-align:center; transition:all .15s; line-height:1.3; }
+.ph-btn.sel-bear { border-color:#e24b4a; background:var(--red-bg); color:var(--red-txt); }
+.ph-btn.sel-trans { border-color:#ba7517; background:var(--amber-bg); color:var(--amber-txt); }
+.ph-btn.sel-early { border-color:#185fa5; background:var(--blue-bg); color:var(--blue-txt); }
+.ph-btn.sel-bull  { border-color:#3b6d11; background:var(--green-bg); color:var(--green-txt); }
+.ind-row { display:grid; grid-template-columns:130px 1fr; gap:8px; align-items:center; padding:7px 0; border-bottom:0.5px solid var(--border); }
+.ind-row:last-child { border-bottom:none; }
+.ind-label { font-size:12px; color:var(--text2); }
+.ind-sel { display:flex; gap:5px; flex-wrap:wrap; }
+.ind-pill { padding:3px 10px; border-radius:10px; font-size:11px; border:1px solid var(--border); background:var(--bg2); cursor:pointer; color:var(--text2); transition:all .12s; }
+.ind-pill.p-bear { border-color:#e24b4a; background:var(--red-bg); color:var(--red-txt); }
+.ind-pill.p-neut { border-color:#ba7517; background:var(--amber-bg); color:var(--amber-txt); }
+.ind-pill.p-bull { border-color:#3b6d11; background:var(--green-bg); color:var(--green-txt); }
+.score-row { display:flex; align-items:center; gap:12px; background:var(--bg2); border-radius:8px; padding:12px 14px; margin:14px 0; }
+.score-val { font-size:22px; font-weight:500; color:var(--text); min-width:40px; }
+.score-track { flex:1; height:6px; border-radius:3px; background:var(--border); overflow:hidden; }
+.score-fill { height:100%; border-radius:3px; transition:width .3s; background:#639922; }
+.score-phase { font-size:13px; font-weight:500; }
+.form-group { margin-bottom:14px; }
+.form-label { font-size:12px; color:var(--text2); margin-bottom:5px; display:block; }
+textarea { width:100%; padding:9px 12px; border:0.5px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:13px; resize:vertical; min-height:72px; line-height:1.5; font-family:inherit; }
+textarea:focus { outline:none; border-color:var(--border2); }
+input[type=text], input[type=number] { width:100%; padding:8px 12px; border:0.5px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:13px; font-family:inherit; }
+input:focus { outline:none; border-color:var(--border2); }
+.btn-save { padding:9px 20px; border-radius:8px; border:1.5px solid var(--green-brd); background:var(--green-bg); color:var(--green-txt); font-size:13px; font-weight:500; cursor:pointer; }
+.btn-sec { padding:9px 16px; border-radius:8px; border:0.5px solid var(--border2); background:transparent; color:var(--text2); font-size:13px; cursor:pointer; }
+.action-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.entry-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+.entry-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.entry-date { font-size:13px; font-weight:500; color:var(--text); }
+.entry-btc { font-size:12px; color:var(--text3); margin-top:2px; }
+.ep { font-size:11px; padding:2px 9px; border-radius:8px; font-weight:500; }
+.ep-bear { background:var(--red-bg); color:var(--red-txt); }
+.ep-trans { background:var(--amber-bg); color:var(--amber-txt); }
+.ep-early { background:var(--blue-bg); color:var(--blue-txt); }
+.ep-bull  { background:var(--green-bg); color:var(--green-txt); }
+.del-btn { font-size:11px; color:var(--text3); background:none; border:none; cursor:pointer; padding:2px 6px; border-radius:4px; }
+.del-btn:hover { background:var(--red-bg); color:var(--red-txt); }
+.entry-inds { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+.im { font-size:11px; padding:1px 6px; border-radius:5px; }
+.im-bear { background:var(--red-bg); color:var(--red-txt); }
+.im-bull { background:var(--green-bg); color:var(--green-txt); }
+.im-neut { background:var(--bg2); color:var(--text2); }
+.entry-note { font-size:12px; color:var(--text2); line-height:1.55; }
+.entry-action { font-size:12px; color:var(--blue-txt); margin-top:5px; }
+.empty-state { text-align:center; padding:30px; color:var(--text3); font-size:13px; }
+.stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:16px; }
+.stat-card { background:var(--bg2); border-radius:8px; padding:12px 14px; }
+.stat-val { font-size:20px; font-weight:500; color:var(--text); }
+.stat-lbl { font-size:11px; color:var(--text2); margin-top:2px; }
+.timeline { position:relative; padding-left:20px; }
+.tl-line { position:absolute; left:6px; top:0; bottom:0; width:1px; background:var(--border); }
+.tl-item { position:relative; margin-bottom:14px; }
+.tl-dot { position:absolute; left:0; width:13px; height:13px; border-radius:50%; border:2px solid var(--bg3); margin-top:3px; }
+.tl-content { background:var(--bg); border:0.5px solid var(--border); border-radius:8px; padding:10px 12px; margin-left:8px; }
+.tl-date { font-size:11px; color:var(--text3); margin-bottom:3px; }
+.tl-phase { font-size:12px; font-weight:500; color:var(--text); }
+.reset-btn { font-size:12px; color:var(--text2); background:none; border:0.5px solid var(--border); border-radius:6px; padding:4px 10px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="index.html">← Volver al menú</a>
+  <div class="kicker">Diario de análisis · BTC 2026</div>
+  <div class="page-title">Registro mensual de lectura de mercado</div>
+  <p class="page-sub">Cada entrada guarda tu análisis completo. Con el tiempo, este historial te enseñará a leer el mercado mejor que cualquier curso.</p>
+
+  <div class="tabs">
+    <button class="tab act" onclick="showTab('new')" id="tab-new">Nueva entrada</button>
+    <button class="tab" onclick="showTab('history')" id="tab-history">Historial</button>
+    <button class="tab" onclick="showTab('stats')" id="tab-stats">Estadísticas</button>
+  </div>
+
+  <div class="panel vis" id="panel-new">
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Fecha y precio</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group" style="margin:0;"><label class="form-label">Fecha del análisis</label><input type="text" id="inp-date" placeholder="ej. Marzo 2026"></div>
+        <div class="form-group" style="margin:0;"><label class="form-label">Precio BTC (USD)</label><input type="number" id="inp-btc" placeholder="ej. 82000"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Fase de mercado identificada</h2>
+      <div class="phase-grid">
+        <button class="ph-btn" onclick="selectPhase('bear',this)">Bear<br>profundo</button>
+        <button class="ph-btn" onclick="selectPhase('trans',this)">Transición /<br>suelo</button>
+        <button class="ph-btn" onclick="selectPhase('early',this)">Bull<br>temprano</button>
+        <button class="ph-btn" onclick="selectPhase('bull',this)">Bull<br>maduro</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Lectura de indicadores clave</h2>
+      <div id="ind-table">
+        <div class="ind-row"><span class="ind-label">NUPL</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'nupl','bear')">Rojo/naranja</button><button class="ind-pill" onclick="setPill(this,'nupl','neut')">Amarillo</button><button class="ind-pill" onclick="setPill(this,'nupl','bull')">Verde/azul</button></div></div>
+        <div class="ind-row"><span class="ind-label">MVRV Z-Score</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'mvrv','bear')">&lt;1</button><button class="ind-pill" onclick="setPill(this,'mvrv','neut')">1–4</button><button class="ind-pill" onclick="setPill(this,'mvrv','bull')">&gt;6</button></div></div>
+        <div class="ind-row"><span class="ind-label">SOPR</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'sopr','bear')">&lt;1 sostenido</button><button class="ind-pill" onclick="setPill(this,'sopr','neut')">Cruzando 1</button><button class="ind-pill" onclick="setPill(this,'sopr','bull')">&gt;1 soporte</button></div></div>
+        <div class="ind-row"><span class="ind-label">MA200 semanal</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'ma200','bear')">Precio debajo</button><button class="ind-pill" onclick="setPill(this,'ma200','neut')">Cruzando</button><button class="ind-pill" onclick="setPill(this,'ma200','bull')">Precio encima</button></div></div>
+        <div class="ind-row"><span class="ind-label">Funding rates</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'fr','bear')">Negativos</button><button class="ind-pill" onclick="setPill(this,'fr','neut')">Neutros</button><button class="ind-pill" onclick="setPill(this,'fr','bull')">Muy positivos</button></div></div>
+        <div class="ind-row"><span class="ind-label">DXY tendencia</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'dxy','bull')">Bajista</button><button class="ind-pill" onclick="setPill(this,'dxy','neut')">Lateral</button><button class="ind-pill" onclick="setPill(this,'dxy','bear')">Alcista</button></div></div>
+        <div class="ind-row"><span class="ind-label">ETF flows</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'etf','bear')">Outflows</button><button class="ind-pill" onclick="setPill(this,'etf','neut')">Mixtos</button><button class="ind-pill" onclick="setPill(this,'etf','bull')">Inflows</button></div></div>
+        <div class="ind-row"><span class="ind-label">Fear &amp; Greed</span><div class="ind-sel"><button class="ind-pill" onclick="setPill(this,'fg','bear')">&lt;25 Miedo</button><button class="ind-pill" onclick="setPill(this,'fg','neut')">25–60</button><button class="ind-pill" onclick="setPill(this,'fg','bull')">&gt;75 Euforia</button></div></div>
+      </div>
+      <div class="score-row">
+        <div class="score-val" id="score-num">0/8</div>
+        <div class="score-track"><div class="score-fill" id="score-bar" style="width:0%"></div></div>
+        <div class="score-phase" id="score-phase" style="color:var(--text3)">Sin datos</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Contexto y razonamiento</h2>
+      <div class="form-group"><label class="form-label">¿Qué está pasando en el mercado este mes?</label><textarea id="inp-context" placeholder="Narrativa dominante, eventos macro, movimientos de precio relevantes..."></textarea></div>
+      <div class="form-group" style="margin:0;"><label class="form-label">Mejor argumento en contra de tu tesis (obligatorio)</label><textarea id="inp-contra" placeholder="¿Por qué podrías estar equivocado? Busca activamente este argumento."></textarea></div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h2>Decisión tomada</h2>
+      <div class="form-group" style="margin:0;"><label class="form-label">¿Qué acción tomas este mes?</label><textarea id="inp-action" placeholder="ej. Ejecutar tramo B del DCA: 800€ en BTC. Mantener lending sin cambios..."></textarea></div>
+    </div>
+    <div class="action-row">
+      <button class="btn-save" onclick="saveEntry()">Guardar entrada</button>
+      <button class="btn-sec" onclick="clearForm()">Limpiar</button>
+    </div>
+    <div id="save-feedback" style="font-size:13px;color:var(--green-txt);display:none;margin-bottom:10px;">Entrada guardada correctamente.</div>
+  </div>
+
+  <div class="panel" id="panel-history"><div id="history-list"></div></div>
+  <div class="panel" id="panel-stats"><div id="stats-content"></div></div>
+</div>
+
+<script>
+let entries=[], pillState={}, selectedPhase=null;
+const IND_LABELS={nupl:'NUPL',mvrv:'MVRV Z',sopr:'SOPR',ma200:'MA200',fr:'Funding',dxy:'DXY',etf:'ETF',fg:'F&G'};
+const PHASE_LABELS={bear:'Bear profundo',trans:'Transición',early:'Bull temprano',bull:'Bull maduro'};
+const PHASE_CLASS={bear:'ep-bear',trans:'ep-trans',early:'ep-early',bull:'ep-bull'};
+const PILL_CLASS={bear:'im-bear',neut:'im-neut',bull:'im-bull'};
+try{const r=localStorage.getItem('mkt_journal_v2');if(r)entries=JSON.parse(r);}catch(e){}
+function save(){try{localStorage.setItem('mkt_journal_v2',JSON.stringify(entries));}catch(e){}}
+function setPill(btn,key,val){const row=btn.closest('.ind-sel');row.querySelectorAll('.ind-pill').forEach(p=>p.className='ind-pill');btn.classList.add('p-'+val);pillState[key]=val;updateScore();}
+function updateScore(){const b=Object.values(pillState).filter(v=>v==='bull').length,t=Object.keys(pillState).length,pct=t>0?Math.round(b/t*100):0;document.getElementById('score-num').textContent=b+'/'+t;document.getElementById('score-bar').style.width=pct+'%';const col=pct>=70?'#3b6d11':pct>=40?'#ba7517':'#e24b4a';document.getElementById('score-bar').style.background=col;let phase='Sin datos';if(t>=4){if(pct>=75)phase='Bull maduro / precaución';else if(pct>=55)phase='Bull temprano';else if(pct>=35)phase='Transición';else phase='Bear / acumulación';}document.getElementById('score-phase').textContent=phase;document.getElementById('score-phase').style.color=pct>=75?'#3b6d11':pct>=55?'#185fa5':pct>=35?'#ba7517':'#e24b4a';}
+function selectPhase(p,btn){document.querySelectorAll('.ph-btn').forEach(b=>b.className='ph-btn');btn.classList.add('sel-'+p);selectedPhase=p;}
+function saveEntry(){const date=document.getElementById('inp-date').value.trim();if(!date){alert('Añade la fecha');return;}entries.unshift({id:Date.now(),date,btc:document.getElementById('inp-btc').value.trim(),phase:selectedPhase,indicators:{...pillState},bullCount:Object.values(pillState).filter(v=>v==='bull').length,totalInd:Object.keys(pillState).length,context:document.getElementById('inp-context').value.trim(),contra:document.getElementById('inp-contra').value.trim(),action:document.getElementById('inp-action').value.trim()});save();clearForm();document.getElementById('save-feedback').style.display='block';setTimeout(()=>document.getElementById('save-feedback').style.display='none',2500);}
+function clearForm(){document.getElementById('inp-date').value='';document.getElementById('inp-btc').value='';document.getElementById('inp-context').value='';document.getElementById('inp-contra').value='';document.getElementById('inp-action').value='';document.querySelectorAll('.ind-pill').forEach(p=>p.className='ind-pill');document.querySelectorAll('.ph-btn').forEach(b=>b.className='ph-btn');pillState={};selectedPhase=null;updateScore();}
+function deleteEntry(id){entries=entries.filter(e=>e.id!==id);save();renderHistory();renderStats();}
+function renderHistory(){const el=document.getElementById('history-list');if(entries.length===0){el.innerHTML='<div class="empty-state">Aún no hay entradas.<br>Completa tu primer análisis mensual.</div>';return;}el.innerHTML=entries.map(e=>{const ph=e.phase?PHASE_LABELS[e.phase]:'Sin fase',pc=e.phase?PHASE_CLASS[e.phase]:'ep-trans',inds=Object.entries(e.indicators||{}).map(([k,v])=>`<span class="im ${PILL_CLASS[v]||'im-neut'}">${IND_LABELS[k]||k}:${v}</span>`).join('');return`<div class="entry-card"><div class="entry-top"><div><div class="entry-date">${e.date}</div>${e.btc?`<div class="entry-btc">BTC: $${parseInt(e.btc).toLocaleString()}</div>`:''}</div><div style="display:flex;align-items:center;gap:8px;">${e.phase?`<span class="ep ${pc}">${ph}</span>`:''}<span style="font-size:11px;color:var(--text3)">${e.totalInd>0?e.bullCount+'/'+e.totalInd+' alcistas':''}</span><button class="del-btn" onclick="deleteEntry(${e.id})">×</button></div></div>${inds?`<div class="entry-inds">${inds}</div>`:''} ${e.context?`<div class="entry-note">${e.context}</div>`:''} ${e.contra?`<div class="entry-note" style="color:var(--red-txt);margin-top:4px;">Contra: ${e.contra}</div>`:''} ${e.action?`<div class="entry-action">Acción: ${e.action}</div>`:''}</div>`;}).join('');}
+function renderStats(){const el=document.getElementById('stats-content');if(entries.length===0){el.innerHTML='<div class="empty-state">Necesitas al menos una entrada para ver estadísticas.</div>';return;}const phases={bear:0,trans:0,early:0,bull:0};entries.forEach(e=>{if(e.phase&&phases[e.phase]!==undefined)phases[e.phase]++;});const avg=entries.filter(e=>e.totalInd>0).reduce((a,e)=>a+Math.round(e.bullCount/e.totalInd*100),0)/(entries.filter(e=>e.totalInd>0).length||1);const prices=entries.filter(e=>e.btc&&!isNaN(e.btc)).map(e=>parseInt(e.btc));const range=prices.length>1?`$${Math.min(...prices).toLocaleString()}–$${Math.max(...prices).toLocaleString()}`:prices.length===1?`$${prices[0].toLocaleString()}`:'—';const tl=[...entries].reverse().map(e=>{const ph=e.phase?PHASE_LABELS[e.phase]:'—',col=e.phase==='bull'?'#639922':e.phase==='early'?'#185fa5':e.phase==='trans'?'#ba7517':'#e24b4a';return`<div class="tl-item"><div class="tl-dot" style="background:${col}"></div><div class="tl-content"><div class="tl-date">${e.date}${e.btc?' · $'+parseInt(e.btc).toLocaleString():''}</div><div class="tl-phase">${ph}${e.totalInd>0?' · '+e.bullCount+'/'+e.totalInd+' alcistas':''}</div>${e.action?`<div style="font-size:11px;color:var(--text2);margin-top:2px;">${e.action.substring(0,80)}${e.action.length>80?'...':''}</div>`:''}</div></div>`;}).join('');el.innerHTML=`<h2 style="margin-bottom:14px;">Resumen</h2><div class="stats-grid"><div class="stat-card"><div class="stat-val">${entries.length}</div><div class="stat-lbl">Análisis realizados</div></div><div class="stat-card"><div class="stat-val">${Math.round(avg)}%</div><div class="stat-lbl">Señales alcistas promedio</div></div><div class="stat-card"><div class="stat-val">${range}</div><div class="stat-lbl">Rango de precios</div></div></div><div class="stats-grid" style="margin-bottom:24px;"><div class="stat-card" style="border-top:2px solid #e24b4a"><div class="stat-val">${phases.bear+phases.trans}</div><div class="stat-lbl">Meses bear/trans.</div></div><div class="stat-card" style="border-top:2px solid #185fa5"><div class="stat-val">${phases.early}</div><div class="stat-lbl">Meses bull temprano</div></div><div class="stat-card" style="border-top:2px solid #3b6d11"><div class="stat-val">${phases.bull}</div><div class="stat-lbl">Meses bull maduro</div></div></div><h2 style="margin-bottom:14px;">Línea de tiempo</h2><div class="timeline"><div class="tl-line"></div>${tl}</div>`;}
+function showTab(t){['new','history','stats'].forEach(x=>{document.getElementById('panel-'+x).classList.remove('vis');document.getElementById('tab-'+x).classList.remove('act');});document.getElementById('panel-'+t).classList.add('vis');document.getElementById('tab-'+t).classList.add('act');if(t==='history')renderHistory();if(t==='stats')renderStats();}
+</script>
+</body>
+</html>

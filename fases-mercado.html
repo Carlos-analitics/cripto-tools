@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fases del Mercado · BTC</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f8f7f3; color:#1a1a18; min-height:100vh; padding:24px 16px; }
+.container { max-width:720px; margin:0 auto; }
+:root { --bg:#fff; --bg2:#f1efe8; --text:#1a1a18; --text2:#5f5e5a; --text3:#888780; --border:rgba(0,0,0,0.12); --red-bg:#fcebeb; --red-txt:#791f1f; --red-brd:#e24b4a; --amber-bg:#faeeda; --amber-txt:#633806; --amber-brd:#ba7517; --blue-bg:#e6f1fb; --blue-txt:#0c447c; --blue-brd:#185fa5; --green-bg:#eaf3de; --green-txt:#27500a; --green-brd:#3b6d11; }
+@media(prefers-color-scheme:dark){:root{--bg:#1e1e1c;--bg2:#2a2a27;--text:#e8e6df;--text2:#a09e96;--text3:#6e6c66;--border:rgba(255,255,255,0.1);--red-bg:#501313;--red-txt:#f7c1c1;--amber-bg:#412402;--amber-txt:#fac775;--blue-bg:#042c53;--blue-txt:#b5d4f4;--green-bg:#173404;--green-txt:#c0dd97;}}
+.back-link { display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);text-decoration:none;margin-bottom:20px; }
+.kicker { font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px; }
+.page-title { font-size:22px;font-weight:500;color:var(--text);margin-bottom:6px; }
+.page-sub { font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:24px; }
+.selector { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px; }
+.sel-btn { padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg2);cursor:pointer;font-size:12px;font-weight:500;color:var(--text2);text-align:center;transition:all .15s;line-height:1.4; }
+.sel-btn.a-bear { border-color:var(--red-brd);background:var(--red-bg);color:var(--red-txt); }
+.sel-btn.a-trans { border-color:var(--amber-brd);background:var(--amber-bg);color:var(--amber-txt); }
+.sel-btn.a-early { border-color:var(--blue-brd);background:var(--blue-bg);color:var(--blue-txt); }
+.sel-btn.a-bull  { border-color:var(--green-brd);background:var(--green-bg);color:var(--green-txt); }
+.panel { display:none; }
+.panel.vis { display:block; }
+.card { background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px; }
+.phase-card { border-left:3px solid;border-radius:0 12px 12px 0; }
+.tag { display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;margin-bottom:8px; }
+.tag-red   { background:var(--red-bg);color:var(--red-txt); }
+.tag-amber { background:var(--amber-bg);color:var(--amber-txt); }
+.tag-blue  { background:var(--blue-bg);color:var(--blue-txt); }
+.tag-green { background:var(--green-bg);color:var(--green-txt); }
+.phase-title { font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px; }
+.phase-body  { font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:14px; }
+h3 { font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px; }
+.ind-item { padding:10px 0;border-bottom:0.5px solid var(--border); }
+.ind-item:last-child { border-bottom:none; }
+.ind-name { font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px; }
+.ind-link { font-size:11px;color:var(--blue-txt);margin-bottom:4px;display:inline-block;text-decoration:none; }
+.ind-link:hover { text-decoration:underline; }
+.ind-desc { font-size:12px;color:var(--text2);line-height:1.6; }
+.sig-row { display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center; }
+.sig { font-size:11px;padding:2px 8px;border-radius:6px; }
+.sig-bear { background:var(--red-bg);color:var(--red-txt); }
+.sig-bull { background:var(--green-bg);color:var(--green-txt); }
+.sig-neut { background:var(--bg2);color:var(--text2); }
+.sig-lbl  { font-size:10px;color:var(--text3); }
+.action-box { margin-top:14px;padding:12px 14px;border-radius:8px; }
+.action-title { font-size:13px;font-weight:500;margin-bottom:4px; }
+.action-body  { font-size:12px;line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="index.html">← Volver al menú</a>
+  <div class="kicker">Sistema de lectura de ciclo · BTC</div>
+  <div class="page-title">Las 4 fases del mercado</div>
+  <p class="page-sub">Selecciona la fase que describes para ver qué señales la definen y qué acción tomar.</p>
+
+  <div class="selector">
+    <button class="sel-btn" onclick="show('bear',this)" id="btn-bear">Bear<br>profundo</button>
+    <button class="sel-btn" onclick="show('trans',this)" id="btn-trans">Capitulación /<br>suelo</button>
+    <button class="sel-btn" onclick="show('early',this)" id="btn-early">Transición /<br>bull temprano</button>
+    <button class="sel-btn" onclick="show('bull',this)" id="btn-bull">Bull<br>maduro</button>
+  </div>
+
+  <!-- BEAR -->
+  <div class="panel" id="p-bear">
+    <div class="card phase-card" style="border-color:var(--red-brd);">
+      <div class="tag tag-red">Fase 1 — Bear profundo</div>
+      <div class="phase-title">Resignación y silencio. El mercado lleva meses cayendo.</div>
+      <p class="phase-body">Los medios ya no hablan de cripto. El sentimiento es de aburrimiento, no de pánico. Esta fase puede durar 12–18 meses. Es donde debes acumular más agresivamente — pero psicológicamente es la más difícil porque todo parece seguir bajando.</p>
+      <h3>Indicadores que lo confirman</h3>
+      <div class="ind-item">
+        <div class="ind-name">NUPL en zona roja / naranja</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/relative-unrealized-profit--loss/" target="_blank">LookIntoBitcoin → NUPL →</a>
+        <div class="ind-desc">La mayoría de holders están en pérdidas no realizadas. NUPL entre -0.25 y 0.25 = zona de acumulación óptima históricamente.</div>
+        <div class="sig-row"><span class="sig-lbl">Bear:</span><span class="sig sig-bear">NUPL &lt; 0.25 sostenido semanas</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">SOPR consistentemente por debajo de 1</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/sopr/" target="_blank">LookIntoBitcoin → SOPR →</a>
+        <div class="ind-desc">Las monedas que se mueven ese día se venden en pérdida. Señal de bear consolidado. El nivel 1 actúa como resistencia, no como soporte.</div>
+        <div class="sig-row"><span class="sig-lbl">Bear:</span><span class="sig sig-bear">SOPR &lt; 1, rebota en 1 sin cruzarlo</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Precio cotiza bajo la MA200 semanal</div>
+        <a class="ind-link" href="https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" target="_blank">TradingView → BTC/USD semanal →</a>
+        <div class="ind-desc">La MA200 semanal actúa como resistencia, no como soporte. Condición necesaria del bear market estructural.</div>
+        <div class="sig-row"><span class="sig-lbl">Bear:</span><span class="sig sig-bear">Precio bajo MA200 semanal semanas seguidas</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Funding rates negativos o neutros</div>
+        <a class="ind-link" href="https://www.coinglass.com/FundingRate" target="_blank">Coinglass → Funding Rates →</a>
+        <div class="ind-desc">El mercado especulativo no tiene posiciones largas activas. Sin especuladores, el precio no tiene gasolina para subir de forma sostenida.</div>
+      </div>
+      <div class="action-box" style="background:var(--red-bg);color:var(--red-txt);">
+        <div class="action-title">Acción: Acumulación máxima</div>
+        <div class="action-body">Ejecutar tramos A y B del DCA. Ignorar precio diario. Activar órdenes automáticas. No abrir lending todavía — el riesgo de liquidación es demasiado alto.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPITULACION -->
+  <div class="panel" id="p-trans">
+    <div class="card phase-card" style="border-color:var(--amber-brd);">
+      <div class="tag tag-amber">Fase 2 — Capitulación / suelo</div>
+      <div class="phase-title">El evento más importante del ciclo. Dura días o semanas.</div>
+      <p class="phase-body">Movimiento brusco a la baja (a veces -20% en 48h), volumen enorme, y luego el precio deja de caer aunque las noticias sigan malas. No predices el suelo — lo confirmas cuando ya está ocurriendo.</p>
+      <h3>Indicadores que lo confirman</h3>
+      <div class="ind-item">
+        <div class="ind-name">SOPR spike hacia abajo + recuperación sobre 1</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/sopr/" target="_blank">LookIntoBitcoin → SOPR →</a>
+        <div class="ind-desc">SOPR cae a niveles extremos (0.95 o menos) con volumen muy alto, luego rebota por encima de 1 y se mantiene. Este cruce de SOPR volviendo a 1 desde abajo es la señal más fiable de suelo confirmado.</div>
+        <div class="sig-row"><span class="sig-lbl">Suelo:</span><span class="sig sig-bull">SOPR cruza 1 al alza y se mantiene</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Mayer Multiple por debajo de 0.8</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/mayer-multiple/" target="_blank">LookIntoBitcoin → Mayer Multiple →</a>
+        <div class="ind-desc">Precio / MA200 diaria &lt; 0.8 = precio cotiza más de 20% bajo su media de 200 días. Solo ha ocurrido en los suelos más importantes de cada ciclo.</div>
+        <div class="sig-row"><span class="sig-lbl">Suelo:</span><span class="sig sig-bull">Mayer Multiple &lt; 0.8</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Fear &amp; Greed en Extreme Fear semanas + NUPL y MVRV alineados</div>
+        <a class="ind-link" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank">Fear &amp; Greed Index →</a>
+        <div class="ind-desc">F&G solo no es señal. Pero cuando F&G lleva semanas en extremo miedo Y SOPR y Mayer Multiple confirman suelo, la combinación es muy potente.</div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">LTH-SOPR: los holders de largo plazo dejan de vender</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/long-term-holder-supply/" target="_blank">LookIntoBitcoin → LTH Supply →</a>
+        <div class="ind-desc">Cuando el dinero paciente no vende pese a las pérdidas, el mercado ha encontrado un suelo de convicción.</div>
+      </div>
+      <div class="action-box" style="background:var(--amber-bg);color:var(--amber-txt);">
+        <div class="action-title">Acción: Acumulación máxima agresiva</div>
+        <div class="action-body">Ejecutar tramo C del DCA (el más grande, reservado para este momento). Preparar estructura de lending para activarla en la siguiente fase. Confirmar con 2–3 indicadores, nunca solo uno.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARLY BULL -->
+  <div class="panel" id="p-early">
+    <div class="card phase-card" style="border-color:var(--blue-brd);">
+      <div class="tag tag-blue">Fase 3 — Transición / bull temprano</div>
+      <div class="phase-title">Precio rebotó 50–100% desde mínimos. Aún no hay euforia.</div>
+      <p class="phase-body">El sentimiento oscila entre "trampa alcista" y "quizás hay algo real". Los medios vuelven con cautela. Esta fase puede durar 6–12 meses. Es donde la mayoría no compra por miedo — y donde debes activar el lending.</p>
+      <h3>Indicadores que lo confirman</h3>
+      <div class="ind-item">
+        <div class="ind-name">Precio cruza MA200 al alza y se consolida</div>
+        <a class="ind-link" href="https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" target="_blank">TradingView → BTC/USD semanal →</a>
+        <div class="ind-desc">No el cruce puntual — la consolidación 2–3 semanas por encima es la señal técnica más robusta de cambio de régimen.</div>
+        <div class="sig-row"><span class="sig-lbl">Bull:</span><span class="sig sig-bull">Precio &gt; MA200 semanal 3+ semanas</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">NUPL en zona amarilla (0.25–0.5)</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/relative-unrealized-profit--loss/" target="_blank">LookIntoBitcoin → NUPL →</a>
+        <div class="ind-desc">Los holders empiezan a tener beneficios moderados. El mercado está sano — sin euforia. Esta zona amarilla sigue siendo buena relación riesgo/beneficio.</div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Pi Cycle Bottom activado</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/pi-cycle-bottom-indicator/" target="_blank">LookIntoBitcoin → Pi Cycle Bottom →</a>
+        <div class="ind-desc">MA111 cruza al alza MA350×2. Ha marcado el inicio de cada fase alcista con notable precisión. Cuando se activa, el suelo quedó atrás.</div>
+        <div class="sig-row"><span class="sig-lbl">Señal:</span><span class="sig sig-bull">Pi Cycle Bottom activado</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Exchange outflows sostenidos</div>
+        <a class="ind-link" href="https://cryptoquant.com/asset/btc/chart/exchange-flows/exchange-reserve" target="_blank">CryptoQuant → Exchange Reserve →</a>
+        <div class="ind-desc">Las monedas salen netas hacia wallets privadas. Los holders no están vendiendo — están guardando. Menos oferta en exchanges = presión alcista estructural.</div>
+        <div class="sig-row"><span class="sig-lbl">Alcista:</span><span class="sig sig-bull">Salidas netas sostenidas semanas</span></div>
+      </div>
+      <div class="action-box" style="background:var(--blue-bg);color:var(--blue-txt);">
+        <div class="action-title">Acción: Activar lending + yield farming</div>
+        <div class="action-body">El SPOT acumulado pasa a colateral. Abrir préstamos con HF conservador (≥ 2.5). Iniciar estrategias delta neutral. Detener o reducir DCA — la acumulación principal ya ocurrió.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULL MADURO -->
+  <div class="panel" id="p-bull">
+    <div class="card phase-card" style="border-color:var(--green-brd);">
+      <div class="tag tag-green">Fase 4 — Bull maduro / euforia</div>
+      <div class="phase-title">Todo el mundo habla de cripto. Los taxistas preguntan qué comprar.</div>
+      <p class="phase-body">Los precios suben con aceleración. Esta es la fase más peligrosa porque el cerebro interpreta la subida como señal de "comprar más" — justo cuando hay que vender. El trabajo aquí no es comprar: es ejecutar el exit plan.</p>
+      <h3>Indicadores de salida</h3>
+      <div class="ind-item">
+        <div class="ind-name">MVRV Z-Score por encima de 6</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/mvrv-zscore/" target="_blank">LookIntoBitcoin → MVRV Z-Score →</a>
+        <div class="ind-desc">Por encima de 6 durante 2+ semanas = zona de sobrevaluación extrema. En los techos de 2017 y 2021 llegó a 7–10. Señal de salida parcial obligatoria.</div>
+        <div class="sig-row"><span class="sig-lbl">Salida:</span><span class="sig sig-bear">MVRV Z-Score &gt; 6 sostenido</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Pi Cycle Top activado</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/pi-cycle-top-indicator/" target="_blank">LookIntoBitcoin → Pi Cycle Top →</a>
+        <div class="ind-desc">MA111 cruza por debajo de MA350×2. Ha marcado los techos de 2013, 2017 y 2021 con diferencias de días. No perfecto, pero la señal más fiable de techo que existe.</div>
+        <div class="sig-row"><span class="sig-lbl">Techo:</span><span class="sig sig-bear">Pi Cycle Top activado</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">NUPL en zona naranja-roja (0.75+)</div>
+        <a class="ind-link" href="https://lookintobitcoin.com/charts/relative-unrealized-profit--loss/" target="_blank">LookIntoBitcoin → NUPL →</a>
+        <div class="ind-desc">La mayoría de holders tienen beneficios no realizados enormes. La presión de venta latente es máxima. Distribución activa por parte de holders veteranos.</div>
+        <div class="sig-row"><span class="sig-lbl">Precaución:</span><span class="sig sig-bear">NUPL &gt; 0.75</span></div>
+      </div>
+      <div class="ind-item">
+        <div class="ind-name">Funding rates extremadamente positivos</div>
+        <a class="ind-link" href="https://www.coinglass.com/FundingRate" target="_blank">Coinglass → Funding Rates →</a>
+        <div class="ind-desc">Los longs pagan tasas muy altas a los shorts (1%+ diario). El mercado especulativo está máximamente apalancado. Esta condición precede correcciones violentas.</div>
+        <div class="sig-row"><span class="sig-lbl">Peligro:</span><span class="sig sig-bear">Funding &gt; 0.05% cada 8h semanas seguidas</span></div>
+      </div>
+      <div class="action-box" style="background:var(--green-bg);color:var(--green-txt);">
+        <div class="action-title">Acción: Ejecutar exit plan por tramos</div>
+        <div class="action-body">Cerrar préstamos DeFi agresivamente. Vender tramos del SPOT según plan predefinido (20% a target 1, 30% a target 2). Mover beneficios a fiat o stablecoins. Nunca añadir posición en esta fase.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;font-size:12px;color:var(--text3);text-align:center;padding-bottom:24px;">Plan de inversión 2026 · Sistema de fases de mercado</div>
+</div>
+<script>
+function show(phase, btn) {
+  ['bear','trans','early','bull'].forEach(p => {
+    document.getElementById('p-'+p).classList.remove('vis');
+    document.getElementById('btn-'+p).className = 'sel-btn';
+  });
+  document.getElementById('p-'+phase).classList.add('vis');
+  btn.classList.add('a-'+phase);
+}
+</script>
+</body>
+</html>

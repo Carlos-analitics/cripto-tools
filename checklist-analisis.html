@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist de Análisis de Mercado · BTC</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f3; color: #1a1a18; min-height: 100vh; padding: 24px 16px; }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Color tokens */
+  :root {
+    --bg: #ffffff; --bg2: #f1efe8; --bg3: #f8f7f3;
+    --text: #1a1a18; --text2: #5f5e5a; --text3: #888780;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
+    --red-bg: #fcebeb; --red-txt: #791f1f; --red-brd: #e24b4a;
+    --amber-bg: #faeeda; --amber-txt: #633806; --amber-brd: #ba7517;
+    --green-bg: #eaf3de; --green-txt: #27500a; --green-brd: #3b6d11;
+    --blue-bg: #e6f1fb; --blue-txt: #0c447c; --blue-brd: #185fa5;
+    --purple-bg: #eeedfe; --purple-txt: #3c3489; --purple-brd: #534ab7;
+    --teal-bg: #e1f5ee; --teal-txt: #085041; --teal-brd: #1d9e75;
+    --coral-bg: #faece7; --coral-txt: #712b13; --coral-brd: #d85a30;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #2a2a27; --bg3: #141412;
+      --text: #e8e6df; --text2: #a09e96; --text3: #6e6c66;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+      --red-bg: #501313; --red-txt: #f7c1c1;
+      --amber-bg: #412402; --amber-txt: #fac775;
+      --green-bg: #173404; --green-txt: #c0dd97;
+      --blue-bg: #042c53; --blue-txt: #b5d4f4;
+      --purple-bg: #26215c; --purple-txt: #cecbf6;
+      --teal-bg: #04342c; --teal-txt: #9fe1cb;
+      --coral-bg: #4a1b0c; --coral-txt: #f5c4b3;
+    }
+  }
+
+  /* Typography */
+  .kicker { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .page-title { font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .page-sub { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 24px; }
+  h2 { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .08em; padding-bottom: 8px; border-bottom: 0.5px solid var(--border); margin: 0 0 14px; }
+
+  /* Cards */
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+
+  /* Global score */
+  .global-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+  .gs-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .gs-num { font-size: 28px; font-weight: 500; color: var(--text); min-width: 64px; }
+  .gs-bars { flex: 1; }
+  .gs-sublabel { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+  .gs-btrack { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 6px; }
+  .gs-bfill { height: 100%; border-radius: 3px; transition: width .5s; }
+  .gs-verdict { font-size: 13px; font-weight: 500; color: var(--text); }
+  .gs-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+  /* Layer tabs */
+  .layer-tabs { display: flex; border-radius: 12px; overflow: hidden; border: 0.5px solid var(--border); margin-bottom: 20px; }
+  .ltab { flex: 1; padding: 10px 6px; border: none; background: var(--bg2); cursor: pointer; font-size: 11px; font-weight: 500; color: var(--text2); border-right: 0.5px solid var(--border); text-align: center; transition: all .15s; line-height: 1.3; }
+  .ltab:last-child { border-right: none; }
+  .ltab.act { background: var(--bg); color: var(--text); }
+  .layer-panel { display: none; }
+  .layer-panel.vis { display: block; }
+
+  /* Layer header */
+  .layer-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 0.5px solid var(--border); }
+  .layer-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+  .layer-meta { flex: 1; }
+  .layer-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .layer-sub { font-size: 12px; color: var(--text2); }
+  .layer-score { font-size: 13px; font-weight: 500; color: var(--text3); }
+
+  /* Items */
+  .item { border-bottom: 0.5px solid var(--border); padding: 12px 0; }
+  .item:last-child { border-bottom: none; }
+  .item-top { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .chk { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border2); flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all .15s; background: var(--bg); }
+  .chk.on { background: #3b6d11; border-color: #3b6d11; }
+  .chk.on::after { content: ''; display: block; width: 9px; height: 5px; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(-45deg) translateY(-1px); }
+  .item-right { flex: 1; }
+  .item-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .item-where { font-size: 11px; color: var(--blue-brd); margin-bottom: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .item-where:hover { text-decoration: underline; }
+  .item-body { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 6px; }
+  .signals { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; align-items: center; }
+  .sig { font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+  .sig-bear { background: var(--red-bg); color: var(--red-txt); }
+  .sig-bull { background: var(--green-bg); color: var(--green-txt); }
+  .sig-neutral { background: var(--bg2); color: var(--text2); }
+  .sig-label { font-size: 10px; color: var(--text3); }
+
+  /* Score bar */
+  .score-bar-wrap { background: var(--bg2); border-radius: 8px; padding: 14px 16px; margin-top: 16px; }
+  .sbar-label { font-size: 12px; color: var(--text2); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .sbar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; margin-bottom: 10px; }
+  .sbar-fill { height: 100%; border-radius: 4px; transition: width .4s; }
+  .verdict-box { padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+
+  /* Reset button */
+  .reset-btn { font-size: 12px; color: var(--text2); background: none; border: 0.5px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .reset-btn:hover { background: var(--bg2); }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .layer-tabs, .reset-btn { display: none; }
+    .layer-panel { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div style="margin-bottom: 24px;">
+    <div class="kicker">Análisis técnico + fundamental · BTC</div>
+    <div class="page-title">Checklist completa de lectura de mercado</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+      <span style="font-size:12px;color:var(--text2);">5 capas · 23 indicadores · Puntuación en tiempo real</span>
+      <button class="reset-btn" onclick="resetAll()">Reiniciar</button>
+    </div>
+  </div>
+
+  <!-- SCORE GLOBAL -->
+  <div class="global-card" id="global-card">
+    <div class="gs-row">
+      <div class="gs-num" id="gs-num">0/23</div>
+      <div class="gs-bars">
+        <div class="gs-sublabel">Señales alcistas confirmadas</div>
+        <div class="gs-btrack"><div class="gs-bfill" id="bull-bar" style="width:0%;background:#639922;"></div></div>
+        <div class="gs-sublabel">Señales bajistas / neutras</div>
+        <div class="gs-btrack"><div class="gs-bfill" id="bear-bar" style="width:0%;background:#e24b4a;"></div></div>
+      </div>
+    </div>
+    <p class="gs-verdict" id="gs-verdict">Completa la checklist para ver el diagnóstico de mercado</p>
+    <p class="gs-sub" id="gs-sub">Marca cada indicador según lo que observas hoy</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="layer-tabs">
+    <button class="ltab act" onclick="showLayer(0)" id="tab0">Macro<br>global</button>
+    <button class="ltab" onclick="showLayer(1)" id="tab1">Ciclo<br>on-chain</button>
+    <button class="ltab" onclick="showLayer(2)" id="tab2">Estructura<br>técnica</button>
+    <button class="ltab" onclick="showLayer(3)" id="tab3">Derivados<br>y flujos</button>
+    <button class="ltab" onclick="showLayer(4)" id="tab4">Sentimiento<br>y narrativa</button>
+  </div>
+
+  <!-- ===== CAPA 0: MACRO ===== -->
+  <div class="layer-panel vis" id="layer0">
+    <div class="layer-header">
+      <div class="layer-icon" style="background:var(--blue-bg);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#185FA5" stroke-width="1.5"/><path d="M2 8h12M8 2c-2 2-2 8 0 12M8 2c2 2 2 8 0 12" stroke="#185FA5" stroke-width="1" fill="none"/></svg>
+      </div>
+      <div class="layer-meta">
+        <div class="layer-title">Capa 1 — Macro global</div>
+        <div class="layer-sub">El viento de cola o en contra que lo condiciona todo. Se mira una vez al mes.</div>
+      </div>
+      <div class="layer-score" id="score0">0/5</div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">DXY (Índice del dólar) — ¿tendencia bajista o lateral?</div>
+          <a class="item-where" href="https://www.tradingview.com/chart/?symbol=TVC%3ADXY" target="_blank">TradingView → DXY →</a>
+          <div class="item-body">Un dólar débil es viento de cola para BTC. Busca DXY por debajo de su MA50 mensual con tendencia bajista en los últimos 3 meses. Si DXY sube con fuerza, cualquier rally cripto tiene piernas cortas.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">DXY bajando / MA50 como resistencia</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">DXY subiendo / nuevos máximos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Fed Funds Rate — ¿ciclo de bajadas iniciado o pausado?</div>
+          <a class="item-where" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank">CME FedWatch Tool →</a>
+          <div class="item-body">La Fed bajando tipos = liquidez expansiva = favorece activos de riesgo. Mira el FedWatch Tool: ¿el mercado descuenta más bajadas en los próximos 6 meses?</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">Ciclo de bajadas activo</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">Subidas o pausa por inflación</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Correlación BTC/Nasdaq — ¿BTC opera como activo de riesgo?</div>
+          <a class="item-where" href="https://www.tradingview.com/chart/" target="_blank">TradingView → BTC vs QQQ (correlación 30d) →</a>
+          <div class="item-body">Correlación > 0.6: BTC se mueve como tech especulativo. En esas condiciones, una caída del Nasdaq arrastrará BTC independientemente del ciclo cripto. Correlación baja (&lt;0.3) = BTC operando por sus propios fundamentales.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">Correlación baja, BTC desacoplado</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">Alta correlación + Nasdaq bajista</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Liquidez global M2 — ¿bancos centrales expandiendo o contrayendo?</div>
+          <a class="item-where" href="https://fred.stlouisfed.org/series/M2SL" target="_blank">FRED → M2 Money Supply →</a>
+          <div class="item-body">BTC tiene correlación documentada con M2 global con lag de ~3 meses. Cuando M2 (USA + China + Europa) crece, el dinero busca activos de mayor riesgo. Mirarlo una vez al mes es suficiente.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">M2 en expansión sostenida (&gt;3 meses)</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">M2 contrayéndose o plano</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">ETF flows institucionales — ¿el dinero grande entra o sale?</div>
+          <a class="item-where" href="https://farside.co.uk/bitcoin-etf-flow-all-data/" target="_blank">Farside Investors → BTC ETF Flows →</a>
+          <div class="item-body">Semanas consecutivas de outflows netos = distribución institucional. Inflows sostenidos = acumulación. Es el indicador de "dinero inteligente" más transparente que ha existido en cripto.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">Inflows netos positivos semanas seguidas</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">Outflows netos &gt;5 días consecutivos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="sbar-label"><span>Puntuación capa macro</span><span id="pct0">0%</span></div>
+      <div class="sbar"><div class="sbar-fill" id="bar0" style="width:0%;background:#185FA5;"></div></div>
+      <div class="verdict-box" id="vbox0" style="background:var(--bg2);color:var(--text2);">Marca los indicadores para ver el diagnóstico de esta capa.</div>
+    </div>
+  </div>
+
+  <!-- ===== CAPA 1: ON-CHAIN ===== -->
+  <div class="layer-panel" id="layer1">
+    <div class="layer-header">
+      <div class="layer-icon" style="background:var(--purple-bg);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="#534AB7" stroke-width="1.5"/></svg>
+      </div>
+      <div class="layer-meta">
+        <div class="layer-title">Capa 2 — Ciclo on-chain</div>
+        <div class="layer-sub">Los datos reales de la blockchain. Lo que el precio no muestra aún.</div>
+      </div>
+      <div class="layer-score" id="score1">0/5</div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">NUPL — ¿en qué zona emocional está el mercado agregado?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/relative-unrealized-profit--loss/" target="_blank">LookIntoBitcoin → NUPL →</a>
+          <div class="item-body">Rojo/naranja (&lt;0.25): mayoría en pérdidas → acumulación. Amarillo (0.25–0.5): recuperación sana. Verde (0.5–0.75): euforia moderada. Azul (&gt;0.75): euforia extrema, zona de distribución. La transición de rojo a amarillo mantenida 3+ semanas es la señal de cambio de ciclo más fiable.</div>
+          <div class="signals"><span class="sig-label">Acumular:</span><span class="sig sig-bear">Zona roja / naranja</span><span class="sig-label">Vender:</span><span class="sig sig-bull">Zona azul / verde alto</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">MVRV Z-Score — ¿el precio es barato o caro vs valor realizado?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/mvrv-zscore/" target="_blank">LookIntoBitcoin → MVRV Z-Score →</a>
+          <div class="item-body">Z-Score &lt;0: zona de compra máxima histórica. Entre 0–3: acumulación/recuperación. Entre 3–6: bull sano. &gt;6: zona de salida. Ha marcado todos los techos y suelos de ciclo desde 2011.</div>
+          <div class="signals"><span class="sig-label">Compra:</span><span class="sig sig-bear">Z-Score &lt; 0 o entre 0–1</span><span class="sig-label">Salida:</span><span class="sig sig-bull">Z-Score &gt; 6</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">SOPR — ¿las monedas que se mueven se venden en ganancia o pérdida?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/sopr/" target="_blank">LookIntoBitcoin → SOPR →</a>
+          <div class="item-body">&lt;1: se vende en pérdida (bear). &gt;1: se vende en ganancia (bull). Cuando SOPR cruza de &lt;1 a &gt;1 y se mantiene es la señal más temprana de cambio de régimen. En bear el nivel 1 es resistencia; en bull es soporte.</div>
+          <div class="signals"><span class="sig-label">Bear:</span><span class="sig sig-bear">SOPR &lt; 1 sostenido</span><span class="sig-label">Bull:</span><span class="sig sig-bull">SOPR &gt; 1 como soporte</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">LTH Supply — ¿los holders de largo plazo acumulan o distribuyen?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/long-term-holder-supply/" target="_blank">LookIntoBitcoin → LTH Supply →</a>
+          <div class="item-body">LTH = wallets sin movimiento &gt;155 días (manos fuertes). LTH supply subiendo = acumulan y no venden → alcista estructural. LTH supply bajando bruscamente = distribución del dinero más informado → señal de techo.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">LTH supply subiendo mes a mes</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">LTH supply cayendo, STH subiendo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Exchange netflows — ¿las monedas entran o salen de los exchanges?</div>
+          <a class="item-where" href="https://cryptoquant.com/asset/btc/chart/exchange-flows/exchange-reserve" target="_blank">CryptoQuant → Exchange Reserve →</a>
+          <div class="item-body">Reservas bajando = holders mueven a cold wallets, no piensan vender → presión de oferta baja → alcista. Reservas subiendo = preparación para vender → bajista.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">Salidas netas sostenidas</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">Entradas netas masivas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="sbar-label"><span>Puntuación capa on-chain</span><span id="pct1">0%</span></div>
+      <div class="sbar"><div class="sbar-fill" id="bar1" style="width:0%;background:#534AB7;"></div></div>
+      <div class="verdict-box" id="vbox1" style="background:var(--bg2);color:var(--text2);">Marca los indicadores para ver el diagnóstico de esta capa.</div>
+    </div>
+  </div>
+
+  <!-- ===== CAPA 2: TÉCNICA ===== -->
+  <div class="layer-panel" id="layer2">
+    <div class="layer-header">
+      <div class="layer-icon" style="background:var(--amber-bg);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polyline points="2,12 6,6 9,9 13,3" stroke="#854F0B" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </div>
+      <div class="layer-meta">
+        <div class="layer-title">Capa 3 — Estructura técnica</div>
+        <div class="layer-sub">El mapa del precio. Confirma o niega lo que ves en on-chain.</div>
+      </div>
+      <div class="layer-score" id="score2">0/5</div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">MA200 semanal — ¿el precio está por encima o por debajo?</div>
+          <a class="item-where" href="https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD" target="_blank">TradingView → BTC/USD semanal → MA200 →</a>
+          <div class="item-body">La media de 200 semanas es la línea más importante del AT de BTC. Históricamente nunca ha cerrado una semana por debajo durante más de un mes sin recuperarse. Por encima = régimen alcista. Por debajo = régimen bajista.</div>
+          <div class="signals"><span class="sig-label">Bull:</span><span class="sig sig-bull">Precio &gt; MA200 semanal sostenido</span><span class="sig-label">Bear:</span><span class="sig sig-bear">Precio &lt; MA200 semanal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Pi Cycle Bottom/Top — ¿alguno de los dos indicadores está activado?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/pi-cycle-top-indicator/" target="_blank">LookIntoBitcoin → Pi Cycle Top/Bottom →</a>
+          <div class="item-body">Bottom: MA111 cruza al alza MA350×2 → suelo confirmado. Top: MA111 cruza a la baja MA350×2 → techo de ciclo. Ha marcado suelos y techos de 2013, 2017, 2019 y 2021 con días de diferencia. Cuando se activa, actúas.</div>
+          <div class="signals"><span class="sig-label">Suelo:</span><span class="sig sig-bull">Pi Cycle Bottom activado</span><span class="sig-label">Techo:</span><span class="sig sig-bear">Pi Cycle Top activado</span><span class="sig sig-neutral">Sin activar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Estructura HH/HL en gráfico semanal</div>
+          <a class="item-where" href="https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD" target="_blank">TradingView → BTC/USD semanal →</a>
+          <div class="item-body">Bull: cada mínimo semanal es más alto que el anterior (Higher Low), cada máximo también (Higher High). Bear: lo contrario. No necesitas indicadores — solo mirar si la serie de máximos y mínimos sube o baja.</div>
+          <div class="signals"><span class="sig-label">Bull:</span><span class="sig sig-bull">HH + HL en semanal</span><span class="sig-label">Bear:</span><span class="sig sig-bear">LH + LL en semanal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Volumen en el movimiento — ¿las subidas tienen más volumen que las bajadas?</div>
+          <a class="item-where" href="https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD" target="_blank">TradingView → BTC/USD semanal + volumen →</a>
+          <div class="item-body">Las subidas con volumen alto son sostenibles. Subidas con volumen bajo son trampas alcistas. En un cambio de ciclo real, las primeras semanas alcistas tienen el mayor volumen en meses — es el dinero institucional entrando.</div>
+          <div class="signals"><span class="sig-label">Real:</span><span class="sig sig-bull">Subidas con volumen creciente</span><span class="sig-label">Trampa:</span><span class="sig sig-bear">Subida con volumen bajo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Mayer Multiple — ¿cuánto se desvía el precio de su MA200 diaria?</div>
+          <a class="item-where" href="https://lookintobitcoin.com/charts/mayer-multiple/" target="_blank">LookIntoBitcoin → Mayer Multiple →</a>
+          <div class="item-body">Precio / MA200 diaria. &lt;0.8: zona de compra óptima histórica. 0.8–1.0: aún atractivo. 1.0–2.4: rango normal de bull. &gt;2.4: sobreextensión histórica. Úsalo para dimensionar el tamaño de tus compras.</div>
+          <div class="signals"><span class="sig-label">Comprar fuerte:</span><span class="sig sig-bear">Mayer &lt; 0.8</span><span class="sig-label">Normal:</span><span class="sig sig-neutral">0.8 – 2.4</span><span class="sig-label">Precaución:</span><span class="sig sig-bull">&gt; 2.4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="sbar-label"><span>Puntuación capa técnica</span><span id="pct2">0%</span></div>
+      <div class="sbar"><div class="sbar-fill" id="bar2" style="width:0%;background:#BA7517;"></div></div>
+      <div class="verdict-box" id="vbox2" style="background:var(--bg2);color:var(--text2);">Marca los indicadores para ver el diagnóstico de esta capa.</div>
+    </div>
+  </div>
+
+  <!-- ===== CAPA 3: DERIVADOS ===== -->
+  <div class="layer-panel" id="layer3">
+    <div class="layer-header">
+      <div class="layer-icon" style="background:var(--teal-bg);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13 L5 8 L8 10 L11 5 L14 7" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="11" cy="5" r="2" stroke="#0F6E56" stroke-width="1.2" fill="none"/></svg>
+      </div>
+      <div class="layer-meta">
+        <div class="layer-title">Capa 4 — Derivados y flujos de capital</div>
+        <div class="layer-sub">Lo que hace el dinero especulativo y el capital real. Se mira semanalmente.</div>
+      </div>
+      <div class="layer-score" id="score3">0/4</div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Funding rates — ¿el mercado de futuros está long o short sesgado?</div>
+          <a class="item-where" href="https://www.coinglass.com/FundingRate" target="_blank">Coinglass → Funding Rates →</a>
+          <div class="item-body">Positivos: los longs pagan a los shorts → mercado sesgado al alza. Muy positivos semanas seguidas (&gt;0.05% cada 8h) → señal de mercado sobrecalentado. Negativos: capitulación especulativa. Neutros (0 ± 0.01%) = mercado sano.</div>
+          <div class="signals"><span class="sig-label">Sano:</span><span class="sig sig-bull">Neutros o ligeramente positivos</span><span class="sig-label">Euforia:</span><span class="sig sig-bear">Muy positivos sostenidos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Open Interest — ¿cuánto apalancamiento hay en el mercado?</div>
+          <a class="item-where" href="https://www.coinglass.com/OpenInterest" target="_blank">Coinglass → Open Interest →</a>
+          <div class="item-body">OI alto y creciendo = mercado frágil ante movimientos bruscos (cascada de liquidaciones). OI en mínimos históricos tras una caída = desapalancamiento completado, buena señal de suelo limpio.</div>
+          <div class="signals"><span class="sig-label">Sano:</span><span class="sig sig-bull">OI bajo / desapalancamiento completado</span><span class="sig-label">Frágil:</span><span class="sig sig-bear">OI en máximos históricos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Options market — ¿dónde está concentrado el interés de opciones?</div>
+          <a class="item-where" href="https://www.deribit.com/statistics/BTC/metrics" target="_blank">Deribit → BTC Options Market →</a>
+          <div class="item-body">Put/Call ratio bajo (muchos calls, pocas coberturas) = euforia. Put/Call alto = miedo institucional. El skew de volatilidad implícita: puts más caros que calls = institucionales tienen miedo; calls más caros = búsqueda de exposición alcista.</div>
+          <div class="signals"><span class="sig-label">Euforia:</span><span class="sig sig-bear">Put/Call muy bajo, call skew alto</span><span class="sig-label">Miedo/oportunidad:</span><span class="sig sig-bull">Put/Call alto</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Stablecoin Supply Ratio — ¿hay pólvora seca esperando entrar?</div>
+          <a class="item-where" href="https://cryptoquant.com/asset/btc/chart/market-indicator/stablecoin-supply-ratio" target="_blank">CryptoQuant → Stablecoin Supply Ratio →</a>
+          <div class="item-body">Compara market cap de BTC con total de stablecoins en circulación. SSR bajo = mucha stablecoin relativa al market cap = capital esperando entrar → presión de compra latente. Es la "pólvora seca" del mercado.</div>
+          <div class="signals"><span class="sig-label">Alcista:</span><span class="sig sig-bull">SSR bajo = mucha pólvora seca</span><span class="sig-label">Bajista:</span><span class="sig sig-bear">SSR alto = poca munición</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="sbar-label"><span>Puntuación capa derivados</span><span id="pct3">0%</span></div>
+      <div class="sbar"><div class="sbar-fill" id="bar3" style="width:0%;background:#1D9E75;"></div></div>
+      <div class="verdict-box" id="vbox3" style="background:var(--bg2);color:var(--text2);">Marca los indicadores para ver el diagnóstico de esta capa.</div>
+    </div>
+  </div>
+
+  <!-- ===== CAPA 4: SENTIMIENTO ===== -->
+  <div class="layer-panel" id="layer4">
+    <div class="layer-header">
+      <div class="layer-icon" style="background:var(--coral-bg);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#993C1D" stroke-width="1.5"/><path d="M5.5 9.5 Q8 11.5 10.5 9.5" stroke="#993C1D" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="6" cy="7" r="0.8" fill="#993C1D"/><circle cx="10" cy="7" r="0.8" fill="#993C1D"/></svg>
+      </div>
+      <div class="layer-meta">
+        <div class="layer-title">Capa 5 — Sentimiento y narrativa</div>
+        <div class="layer-sub">La temperatura emocional del mercado. Más fácil de leer, más difícil de usar bien.</div>
+      </div>
+      <div class="layer-score" id="score4">0/4</div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Fear &amp; Greed Index — contexto de sentimiento, no señal de entrada</div>
+          <a class="item-where" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank">Alternative.me → Fear & Greed →</a>
+          <div class="item-body">Extreme Fear (&lt;20) semanas seguidas = mercado infravendido emocionalmente. Extreme Greed (&gt;80) semanas seguidas = sobrecomprado. Usarlo siempre en combinación con NUPL y MVRV, nunca solo.</div>
+          <div class="signals"><span class="sig-label">Acumular:</span><span class="sig sig-bear">Extreme Fear &lt; 20 semanas</span><span class="sig-label">Distribuir:</span><span class="sig sig-bull">Extreme Greed &gt; 80 semanas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Google Trends "Bitcoin" — ¿el interés del público general sube?</div>
+          <a class="item-where" href="https://trends.google.com/trends/explore?q=bitcoin" target="_blank">Google Trends → Bitcoin →</a>
+          <div class="item-body">Los picos de búsquedas han coincidido históricamente con techos de mercado. En suelos de bear, las búsquedas están en mínimos de años. Cuando el volumen empieza a subir desde mínimos pero aún está lejos del pico, estás en transición.</div>
+          <div class="signals"><span class="sig-label">Suelo:</span><span class="sig sig-bear">Mínimos históricos de búsquedas</span><span class="sig-label">Techo:</span><span class="sig sig-bull">Pico viral, tendencia masiva</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Narrativa dominante en medios — ¿qué historia está contando el mercado?</div>
+          <span class="item-where">CoinDesk, The Block, Decrypt → titulares de portada</span>
+          <div class="item-body">La narrativa bajista más dura y extendida = cerca del suelo. La narrativa alcista más optimista y mainstream = cerca del techo. Es cualitativo pero es información real. "Cripto ha muerto" vs "esta vez es diferente".</div>
+          <div class="signals"><span class="sig-label">Suelo:</span><span class="sig sig-bear">Narrativa dominante: "cripto ha muerto"</span><span class="sig-label">Techo:</span><span class="sig sig-bull">Narrativa: "esta vez es diferente"</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top" onclick="toggle(this)">
+        <div class="chk"></div>
+        <div class="item-right">
+          <div class="item-name">Volumen social — ¿el interés real en redes está subiendo o cayendo?</div>
+          <a class="item-where" href="https://santiment.net/assets/bitcoin" target="_blank">Santiment → Social Volume BTC →</a>
+          <div class="item-body">El suelo real tiene silencio: nadie habla, nadie postea, nadie pregunta. Si el precio cae pero el volumen social no cae proporcionalmente, hay miedo pero no abandono total — eso no es el suelo.</div>
+          <div class="signals"><span class="sig-label">Suelo real:</span><span class="sig sig-bear">Volumen social en mínimos históricos</span><span class="sig-label">Techo:</span><span class="sig sig-bull">Volumen social en máximos, todos opinan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="sbar-label"><span>Puntuación capa sentimiento</span><span id="pct4">0%</span></div>
+      <div class="sbar"><div class="sbar-fill" id="bar4" style="width:0%;background:#D85A30;"></div></div>
+      <div class="verdict-box" id="vbox4" style="background:var(--bg2);color:var(--text2);">Marca los indicadores para ver el diagnóstico de esta capa.</div>
+    </div>
+  </div>
+
+  <!-- Lo que NO es señal -->
+  <div class="card" style="margin-top:24px;">
+    <h2 style="margin-bottom:12px;">Lo que NO es una señal válida de lectura de mercado</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Opiniones de influencers</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Predicciones de precio</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Noticias de corto plazo</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Rendimiento último mes</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Lo que hace "el mercado"</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">AT de corto plazo</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Fear &amp; Greed solo</span>
+      <span style="font-size:12px;padding:4px 10px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);">Altcoins como señal de BTC</span>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;font-size:12px;color:var(--text3);text-align:center;padding-bottom:24px;">
+    Plan de inversión 2026 · Checklist Hedge Fund · 5 capas · 23 indicadores
+  </div>
+
+</div>
+
+<script>
+const LAYERS = [
+  { total:5, color:'#185FA5' },
+  { total:5, color:'#534AB7' },
+  { total:5, color:'#BA7517' },
+  { total:4, color:'#1D9E75' },
+  { total:4, color:'#D85A30' }
+];
+const TOTAL = 23;
+
+const VERDICTS = [
+  [
+    { t:'Sin datos macro suficientes', bg:'var(--bg2)', tc:'var(--text2)' },
+    { t:'Macro mixta — contexto no favorece ni perjudica claramente', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Macro moderadamente favorable — viento de cola parcial', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Macro favorable — buen contexto para activos de riesgo', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Macro muy favorable — todos los motores macro en verde', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Macro óptima — condiciones históricamente asociadas a bull fuerte', bg:'#EAF3DE', tc:'#27500A' }
+  ],
+  [
+    { t:'Sin datos on-chain suficientes', bg:'var(--bg2)', tc:'var(--text2)' },
+    { t:'On-chain mixto — señales contradictorias', bg:'#FAEEDA', tc:'#633806' },
+    { t:'On-chain en transición — acumulación posible pero no confirmada', bg:'#FAEEDA', tc:'#633806' },
+    { t:'On-chain positivo — el dinero paciente está acumulando', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'On-chain muy positivo — LTH acumulando, NUPL y MVRV alineados', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'On-chain óptimo — todas las señales de cadena apuntan a bull', bg:'#EAF3DE', tc:'#27500A' }
+  ],
+  [
+    { t:'Sin confirmación técnica', bg:'var(--bg2)', tc:'var(--text2)' },
+    { t:'Estructura técnica débil — señales conflictivas', bg:'#FCEBEB', tc:'#791F1F' },
+    { t:'Técnico mixto — sin tendencia clara confirmada', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Técnico positivo — estructura alcista formándose', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Técnico fuerte — HH/HL confirmados, MA200 como soporte', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Técnico óptimo — todas las estructuras técnicas en verde', bg:'#EAF3DE', tc:'#27500A' }
+  ],
+  [
+    { t:'Sin datos de derivados', bg:'var(--bg2)', tc:'var(--text2)' },
+    { t:'Derivados mixtos — apalancamiento presente pero no extremo', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Derivados neutros — mercado no sobreextendido', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Derivados limpios — bajo apalancamiento, pólvora seca acumulada', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Derivados muy favorables — OI bajo, stablecoin supply alto', bg:'#EAF3DE', tc:'#27500A' }
+  ],
+  [
+    { t:'Sin lectura de sentimiento', bg:'var(--bg2)', tc:'var(--text2)' },
+    { t:'Sentimiento mixto — mercado indeciso', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Sentimiento negativo pero no capitulado', bg:'#FAEEDA', tc:'#633806' },
+    { t:'Capitulación de sentimiento — zona óptima de acumulación', bg:'#EAF3DE', tc:'#27500A' },
+    { t:'Sentimiento en suelo absoluto — silencio social total', bg:'#EAF3DE', tc:'#27500A' }
+  ]
+];
+
+const GLOBAL_VERDICTS = [
+  { v:'Completa la checklist para ver el diagnóstico de mercado', s:'Marca cada indicador según lo que observas hoy' },
+  { v:'Fase indeterminada — datos insuficientes o contradictorios', s:'Necesitas más señales alineadas antes de tomar decisiones.' },
+  { v:'Bear market o transición temprana', s:'Contexto desfavorable. Si acumulas, hazlo con cautela y tramos pequeños.' },
+  { v:'Transición — posible cambio de ciclo en progreso', s:'Las señales empiezan a alinearse. Preparar estrategia de acumulación.' },
+  { v:'Acumulación confirmada — bear avanzado o suelo de ciclo', s:'La mayoría de capas apuntan a zona de oportunidad. Ejecutar tramos de compra.' },
+  { v:'Bull market temprano o medio — condiciones favorables', s:'Activar lending si no está activo. Vigilar señales de euforia.' },
+  { v:'Bull maduro / zona de precaución', s:'Revisar exit plan. MVRV y Pi Cycle Top son las señales clave a vigilar ahora.' }
+];
+
+let counts = [0,0,0,0,0];
+const totals = [5,5,5,4,4];
+
+function toggle(topEl) {
+  const box = topEl.querySelector('.chk');
+  const layer = parseInt(topEl.closest('.layer-panel').id.replace('layer',''));
+  const wasOn = box.classList.contains('on');
+  box.classList.toggle('on');
+  counts[layer] += wasOn ? -1 : 1;
+  updateLayer(layer);
+  updateGlobal();
+}
+
+function updateLayer(l) {
+  const c = counts[l], t = totals[l];
+  const pct = Math.round(c / t * 100);
+  document.getElementById('score'+l).textContent = c+'/'+t;
+  document.getElementById('pct'+l).textContent = pct+'%';
+  document.getElementById('bar'+l).style.width = pct+'%';
+  const vArr = VERDICTS[l];
+  const idx = Math.min(c, vArr.length-1);
+  const v = vArr[idx];
+  const vb = document.getElementById('vbox'+l);
+  vb.textContent = v.t;
+  vb.style.background = v.bg;
+  vb.style.color = v.tc;
+}
+
+function updateGlobal() {
+  const total = counts.reduce((a,b)=>a+b,0);
+  document.getElementById('gs-num').textContent = total+'/'+TOTAL;
+  document.getElementById('bull-bar').style.width = Math.round(total/TOTAL*100)+'%';
+  document.getElementById('bear-bar').style.width = Math.round((TOTAL-total)/TOTAL*100)+'%';
+  let gi = 0;
+  if(total===0) gi=0;
+  else if(total<=4) gi=1;
+  else if(total<=9) gi=2;
+  else if(total<=13) gi=3;
+  else if(total<=17) gi=4;
+  else if(total<=20) gi=5;
+  else gi=6;
+  const gv = GLOBAL_VERDICTS[gi];
+  document.getElementById('gs-verdict').textContent = gv.v;
+  document.getElementById('gs-sub').textContent = gv.s;
+}
+
+function showLayer(n) {
+  for(let i=0;i<5;i++){
+    document.getElementById('layer'+i).classList.remove('vis');
+    document.getElementById('tab'+i).classList.remove('act');
+  }
+  document.getElementById('layer'+n).classList.add('vis');
+  document.getElementById('tab'+n).classList.add('act');
+}
+
+function resetAll() {
+  document.querySelectorAll('.chk').forEach(c=>c.classList.remove('on'));
+  counts = [0,0,0,0,0];
+  for(let i=0;i<5;i++) updateLayer(i);
+  updateGlobal();
+}
+</script>
+</body>
+</html>

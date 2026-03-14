@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Cripto 2026 · Herramientas</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f8f7f3; color:#1a1a18; min-height:100vh; padding:32px 16px; }
+.container { max-width:720px; margin:0 auto; }
+:root {
+  --bg:#fff; --bg2:#f1efe8; --text:#1a1a18; --text2:#5f5e5a; --text3:#888780;
+  --border:rgba(0,0,0,0.12); --border2:rgba(0,0,0,0.22);
+  --red-bg:#fcebeb; --red-txt:#791f1f; --red-brd:#e24b4a;
+  --amber-bg:#faeeda; --amber-txt:#633806; --amber-brd:#ba7517;
+  --green-bg:#eaf3de; --green-txt:#27500a; --green-brd:#3b6d11;
+  --blue-bg:#e6f1fb; --blue-txt:#0c447c; --blue-brd:#185fa5;
+  --purple-bg:#eeedfe; --purple-txt:#3c3489; --purple-brd:#534ab7;
+  --teal-bg:#e1f5ee; --teal-txt:#085041; --teal-brd:#1d9e75;
+}
+@media(prefers-color-scheme:dark){
+  :root { --bg:#1e1e1c; --bg2:#2a2a27; --text:#e8e6df; --text2:#a09e96; --text3:#6e6c66; --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2); --red-bg:#501313; --red-txt:#f7c1c1; --amber-bg:#412402; --amber-txt:#fac775; --green-bg:#173404; --green-txt:#c0dd97; --blue-bg:#042c53; --blue-txt:#b5d4f4; --purple-bg:#26215c; --purple-txt:#cecbf6; --teal-bg:#04342c; --teal-txt:#9fe1cb; }
+}
+
+/* Header */
+.header { margin-bottom:40px; }
+.logo-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.logo { width:40px; height:40px; border-radius:10px; background:var(--bg); border:0.5px solid var(--border); display:flex; align-items:center; justify-content:center; }
+.site-name { font-size:17px; font-weight:500; color:var(--text); }
+.site-sub   { font-size:12px; color:var(--text3); margin-top:1px; }
+.hero-title { font-size:28px; font-weight:500; color:var(--text); line-height:1.2; margin-bottom:10px; }
+.hero-sub   { font-size:14px; color:var(--text2); line-height:1.7; max-width:520px; }
+
+/* Stats row */
+.stats-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:36px; }
+.stat { background:var(--bg); border:0.5px solid var(--border); border-radius:10px; padding:14px 16px; }
+.stat-v { font-size:22px; font-weight:500; color:var(--text); }
+.stat-l { font-size:11px; color:var(--text3); margin-top:2px; }
+
+/* Section */
+.section-label { font-size:11px; font-weight:600; color:var(--text3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px; }
+
+/* Tool cards */
+.tool-grid { display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:32px; }
+.tool-card { background:var(--bg); border:0.5px solid var(--border); border-radius:14px; padding:18px 20px; text-decoration:none; color:inherit; transition:all .15s; display:flex; align-items:flex-start; gap:14px; }
+.tool-card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.tool-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.tool-body { flex:1; min-width:0; }
+.tool-name { font-size:15px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.tool-desc { font-size:13px; color:var(--text2); line-height:1.55; margin-bottom:8px; }
+.tool-tags { display:flex; gap:5px; flex-wrap:wrap; }
+.tag { font-size:11px; padding:2px 8px; border-radius:6px; }
+.tool-arrow { font-size:18px; color:var(--text3); margin-left:auto; padding-left:10px; align-self:center; flex-shrink:0; }
+
+/* Frequency badge */
+.freq { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; padding:2px 7px; border-radius:5px; }
+.freq-monthly { background:var(--blue-bg); color:var(--blue-txt); }
+.freq-weekly  { background:var(--purple-bg); color:var(--purple-txt); }
+.freq-always  { background:var(--teal-bg); color:var(--teal-txt); }
+
+/* Checklist section */
+.checklist-card { background:var(--bg); border:0.5px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:32px; }
+.check-item { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:0.5px solid var(--border); font-size:13px; color:var(--text2); }
+.check-item:last-child { border-bottom:none; }
+.check-dot { width:6px; height:6px; border-radius:50%; background:var(--border2); flex-shrink:0; }
+.check-main { font-weight:500; color:var(--text); }
+
+/* Footer */
+.footer { text-align:center; font-size:12px; color:var(--text3); padding:24px 0 8px; border-top:0.5px solid var(--border); }
+.footer a { color:var(--text3); }
+
+/* Disclaimer */
+.disclaimer { background:var(--bg); border:0.5px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:24px; font-size:12px; color:var(--text3); line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" stroke="#888780" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="site-name">Plan Cripto 2026</div>
+        <div class="site-sub">Herramientas de análisis · Uso personal</div>
+      </div>
+    </div>
+    <div class="hero-title">Tu sistema completo<br>de inversión en cripto</div>
+    <p class="hero-sub">Tres herramientas interactivas para leer el mercado como un hedge fund, registrar tus análisis mensuales y nunca confundir una fase de ciclo con otra.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat"><div class="stat-v">5</div><div class="stat-l">Capas de análisis</div></div>
+    <div class="stat"><div class="stat-v">23</div><div class="stat-l">Indicadores clave</div></div>
+    <div class="stat"><div class="stat-v">4</div><div class="stat-l">Fases del ciclo</div></div>
+  </div>
+
+  <!-- HERRAMIENTAS PRINCIPALES -->
+  <div class="section-label">Herramientas</div>
+  <div class="tool-grid">
+
+    <a class="tool-card" href="checklist-analisis.html">
+      <div class="tool-icon" style="background:var(--purple-bg);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="#534ab7" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="#534ab7" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="#534ab7" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="#534ab7" stroke-width="1.5"/></svg>
+      </div>
+      <div class="tool-body">
+        <div class="tool-name">Checklist de análisis de mercado</div>
+        <div class="tool-desc">23 indicadores en 5 capas — macro, on-chain, técnico, derivados y sentimiento. Puntuación en tiempo real y diagnóstico automático de fase de mercado.</div>
+        <div class="tool-tags">
+          <span class="tag" style="background:var(--purple-bg);color:var(--purple-txt);">Análisis técnico</span>
+          <span class="tag" style="background:var(--purple-bg);color:var(--purple-txt);">On-chain</span>
+          <span class="tag" style="background:var(--purple-bg);color:var(--purple-txt);">Macro</span>
+          <span class="freq freq-monthly">Mensual</span>
+        </div>
+      </div>
+      <div class="tool-arrow">›</div>
+    </a>
+
+    <a class="tool-card" href="fases-mercado.html">
+      <div class="tool-icon" style="background:var(--amber-bg);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#854f0b" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tool-body">
+        <div class="tool-name">Las 4 fases del ciclo</div>
+        <div class="tool-desc">Guía interactiva de bear profundo, capitulación, transición y bull maduro. Para cada fase: qué señales la confirman, dónde encontrarlas y qué acción tomar.</div>
+        <div class="tool-tags">
+          <span class="tag" style="background:var(--amber-bg);color:var(--amber-txt);">Ciclo de mercado</span>
+          <span class="tag" style="background:var(--amber-bg);color:var(--amber-txt);">Señales de entrada/salida</span>
+          <span class="freq freq-weekly">Semanal</span>
+        </div>
+      </div>
+      <div class="tool-arrow">›</div>
+    </a>
+
+    <a class="tool-card" href="diario-analisis.html">
+      <div class="tool-icon" style="background:var(--teal-bg);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="3" width="12" height="14" rx="2" stroke="#0f6e56" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#0f6e56" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tool-body">
+        <div class="tool-name">Diario de análisis mensual</div>
+        <div class="tool-desc">Registra tu lectura de mercado cada mes con indicadores, fase identificada, contexto, argumento contrario y decisión tomada. Historial permanente con línea de tiempo.</div>
+        <div class="tool-tags">
+          <span class="tag" style="background:var(--teal-bg);color:var(--teal-txt);">Registro mensual</span>
+          <span class="tag" style="background:var(--teal-bg);color:var(--teal-txt);">Historial</span>
+          <span class="tag" style="background:var(--teal-bg);color:var(--teal-txt);">Estadísticas</span>
+          <span class="freq freq-monthly">Mensual</span>
+        </div>
+      </div>
+      <div class="tool-arrow">›</div>
+    </a>
+
+  </div>
+
+  <!-- PROTOCOLO MENSUAL -->
+  <div class="section-label">Protocolo mensual — primer domingo del mes</div>
+  <div class="checklist-card" style="margin-bottom:32px;">
+    <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;">30 minutos. Siempre el mismo orden. Sin excepciones.</div>
+    <div class="check-item"><div class="check-dot" style="background:#534ab7;"></div><div><span class="check-main">1. Abre la checklist de análisis</span> — completa las 5 capas y apunta la puntuación total.</div></div>
+    <div class="check-item"><div class="check-dot" style="background:#ba7517;"></div><div><span class="check-main">2. Identifica la fase del ciclo</span> — contrasta con la guía de fases. ¿Coincide con el mes anterior o ha cambiado?</div></div>
+    <div class="check-item"><div class="check-dot" style="background:#e24b4a;"></div><div><span class="check-main">3. Busca el argumento contrario</span> — ¿cuál es el mejor motivo por el que puedes estar equivocado este mes? Escríbelo sin filtro.</div></div>
+    <div class="check-item"><div class="check-dot" style="background:#1d9e75;"></div><div><span class="check-main">4. Decide la acción</span> — DCA, ajuste de lending, nada. Una decisión concreta, no "ver cómo evoluciona".</div></div>
+    <div class="check-item"><div class="check-dot" style="background:#639922;"></div><div><span class="check-main">5. Guarda la entrada en el diario</span> — con precio de BTC, indicadores y decisión. En un año, este historial vale más que cualquier análisis externo.</div></div>
+  </div>
+
+  <!-- FUENTES CLAVE -->
+  <div class="section-label">Fuentes de referencia rápida</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:32px;">
+    <a href="https://lookintobitcoin.com" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">LookIntoBitcoin</div>
+      <div style="font-size:11px;color:var(--text3);">NUPL · MVRV · SOPR · Pi Cycle · Mayer</div>
+    </a>
+    <a href="https://www.coinglass.com" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Coinglass</div>
+      <div style="font-size:11px;color:var(--text3);">Funding rates · Open Interest · Liquidaciones</div>
+    </a>
+    <a href="https://cryptoquant.com" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">CryptoQuant</div>
+      <div style="font-size:11px;color:var(--text3);">Exchange flows · Stablecoin ratio · LTH supply</div>
+    </a>
+    <a href="https://farside.co.uk/bitcoin-etf-flow-all-data/" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Farside Investors</div>
+      <div style="font-size:11px;color:var(--text3);">ETF flows institucionales diarios</div>
+    </a>
+    <a href="https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">TradingView</div>
+      <div style="font-size:11px;color:var(--text3);">MA200 semanal · Estructura HH/HL · Volumen</div>
+    </a>
+    <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" style="background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;text-decoration:none;display:block;transition:all .15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Fear &amp; Greed Index</div>
+      <div style="font-size:11px;color:var(--text3);">Sentimiento de mercado diario</div>
+    </a>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    Esta herramienta es de uso personal y no constituye asesoramiento financiero. Todo análisis aquí realizado refleja una estrategia individual. Invierte solo lo que puedas permitirte perder y consulta con un asesor financiero antes de tomar decisiones importantes.
+  </div>
+
+  <div class="footer">Plan Cripto 2026 · Herramientas de análisis personal</div>
+
+</div>
+</body>
+</html>
